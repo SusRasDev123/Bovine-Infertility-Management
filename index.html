@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bovine Infertility Screening Camp</title>
+<meta name="claude:search" content="Field tool for veterinary bovine infertility screening camps. Enter cow or buffalo history and rectal examination findings to get a diagnosis, treatment protocol, supportive feeding advice and follow-up date. Keeps a camp register with counts. Looks like a clinical record form.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f8f4;--card:#fff;--tx:#1d2a1d;--mu:#5b6b5b;--bd:#d5ddd0;--pr:#2f6b3a;--prt:#fff;--ok:#2f6b3a;--wn:#a86a00;--bad:#b3261e;--okb:#e5f2e6;--wnb:#fff1d6;--badb:#fde4e1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a12;--card:#1b261b;--tx:#e6efe4;--mu:#9bb09b;--bd:#334433;--pr:#6fbf7b;--prt:#0f1a10;--ok:#7fd08a;--wn:#f0b45a;--bad:#ff8f86;--okb:#1e3322;--wnb:#3a2e12;--badb:#3d1f1c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121a12;--card:#1b261b;--tx:#e6efe4;--mu:#9bb09b;--bd:#334433;--pr:#6fbf7b;--prt:#0f1a10;--ok:#7fd08a;--wn:#f0b45a;--bad:#ff8f86;--okb:#1e3322;--wnb:#3a2e12;--badb:#3d1f1c;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--pr);color:var(--prt);padding:14px 16px}
+header h1{margin:0;font-size:18px}header p{margin:2px 0 0;font-size:12.5px;opacity:.9}
+main{max-width:860px;margin:0 auto;padding:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+.card h2{margin:0 0 10px;font-size:15px;color:var(--pr)}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+label{display:block;font-size:12px;color:var(--mu);margin-bottom:3px}
+input,select,textarea{width:100%;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+.ck{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:var(--tx);margin:6px 0}.ck input{width:auto;margin-top:3px}
+button{padding:10px 14px;border:0;border-radius:8px;background:var(--pr);color:var(--prt);font:600 14px inherit;cursor:pointer}
+button.s{background:transparent;color:var(--pr);border:1px solid var(--pr)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.res{border-left:6px solid var(--ok)}.res.warn{border-color:var(--wn)}.res.bad{border-color:var(--bad)}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;background:var(--okb);color:var(--ok)}
+.tag.warn{background:var(--wnb);color:var(--wn)}.tag.bad{background:var(--badb);color:var(--bad)}
+.res h3{margin:8px 0 2px;font-size:17px}.res h4{margin:12px 0 4px;font-size:13px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
+.res ol,.res ul{margin:0;padding-left:20px}.res li{margin:3px 0}
+.stats{display:flex;gap:8px;flex-wrap:wrap}.stat{flex:1;min-width:90px;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px;text-align:center}.stat b{display:block;font-size:20px;color:var(--pr)}.stat span{font-size:11px;color:var(--mu)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:12.5px}th,td{border-bottom:1px solid var(--bd);padding:6px;text-align:left;white-space:nowrap}th{color:var(--mu)}
+.note{font-size:12px;color:var(--mu)}
+@media print{header button,.noprint{display:none}body{background:#fff;color:#000}}
+.tabs{display:flex;gap:6px;padding:8px 12px 0;max-width:860px;margin:0 auto}.tabs button{flex:1;background:var(--card);color:var(--pr);border:1px solid var(--pr)}.tabs button.on{background:var(--pr);color:var(--prt)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin-bottom:12px}.ch{position:relative;height:230px}[hidden]{display:none!important}summary{cursor:pointer;font-weight:600;color:var(--pr)}
+.tl{list-style:none;padding:0;margin:0}.tl li{border-left:3px solid var(--bd);padding:2px 0 8px 10px;margin-left:6px}.od{color:var(--bad);font-weight:700}tr[data-k]{cursor:pointer}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+<header><h1>Bovine Infertility Screening Camp</h1><p>Screen → Diagnose → Record</p></header>
+<nav class="tabs noprint"><button id="t1" class="on" onclick="tab(1)">Entry</button><button id="t2" onclick="tab(2)">Analysis</button><button id="t3" onclick="tab(3)">Animal tracker</button></nav>
+<div class="noprint" style="max-width:860px;margin:6px auto 0;padding:0 14px;font-size:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span id="sy"></span><button class="s" style="padding:4px 10px;font-size:12px" onclick="resync()">Resend all</button></div>
+<main><div id="p1">
+<div class="card noprint"><h2>Camp details</h2>
+<div class="g"><div><label>Camp name / venue</label><input id="camp" placeholder="e.g. Baripada Block camp"></div>
+<div><label>Veterinarian / LSP name</label><input id="vet"></div>
+<div><label>Camp date</label><input id="cdate" type="date"></div></div></div>
+
+<div class="card"><h2>Location &amp; farmer</h2><div class="g" id="geo"></div></div>
+<details class="card noprint"><summary>Master list (dropdown data)</summary>
+<p class="note">Paste rows from Sheets in this order: State, District, Block, GP, Village, SHG, Farmer.</p><textarea id="mp" rows="3"></textarea>
+<div class="row"><button class="s" onclick="impMaster()">Load pasted list</button><button class="s" onclick="pullMaster()">Load from online database</button></div><p class="note" id="mm"></p></details>
+<div class="card"><h2>1. Animal details</h2>
+<div class="g">
+<div><label>Tag / animal ID</label><input id="tag"></div>
+<div><label>Species</label><select id="sp"><option value="Cow">Cow</option><option value="Buffalo">Buffalo</option></select></div>
+<div><label>Breed type</label><select id="breed"><option value="Local / desi">Local / desi</option><option value="Crossbred (Jersey/HF)">Crossbred (Jersey/HF)</option><option value="Murrah / graded buffalo">Murrah / graded buffalo</option><option value="Other">Other</option></select></div>
+<div><label>Age (years)</label><input id="age" type="number" step="0.5" min="1"></div>
+<div><label>Calvings (parity)</label><input id="par" type="number" min="0" value="1"></div>
+<div><label>Body condition score (1–5)</label><select id="bcs"></select></div>
+<div><label>Days since last calving</label><input id="pp" type="number" min="0" placeholder="Leave blank if heifer"></div>
+<div><label>Failed AI / services</label><input id="ai" type="number" min="0" value="0"></div>
+<div><label>Milk yield (L/day)</label><input id="milk" type="number" step="0.5" min="0"></div>
+</div></div>
+
+<div class="card"><h2>2. History &amp; signs</h2>
+<div class="g">
+<div><label>Heat pattern</label><select id="heat">
+<option value="ana">No heat seen for 3+ months</option>
+<option value="reg">Regular heat, 18–24 days</option>
+<option value="irr">Very frequent / violent / bull-like</option>
+<option value="sil">Silent – owner cannot detect</option></select></div>
+<div><label>Vaginal discharge</label><select id="dis">
+<option value="none">None</option><option value="clear">Clear estrus mucus</option>
+<option value="mp">Cloudy / mucopurulent</option><option value="pus">Purulent / foul smelling</option></select></div></div>
+<label class="ck"><input type="checkbox" id="abo"> History of abortion / stillbirth</label>
+<label class="ck"><input type="checkbox" id="rp"> Retained placenta / difficult calving at last calving</label>
+<label class="ck"><input type="checkbox" id="nd"> Not dewormed in last 6 months</label>
+<label class="ck"><input type="checkbox" id="nm"> No mineral mixture being fed</label>
+<label class="ck"><input type="checkbox" id="nf"> Green fodder inadequate</label></div>
+
+<div class="card"><h2>3. Clinical &amp; rectal examination</h2>
+<div class="g">
+<div><label>Ovaries</label><select id="ov">
+<option value="nx">Not examined</option>
+<option value="ina">Small, smooth, inactive</option>
+<option value="fol">Growing follicle, no CL</option>
+<option value="cl">Corpus luteum (CL) present</option>
+<option value="fc">Large thin-walled cyst (&gt;2.5 cm), no CL</option>
+<option value="lc">Large thick-walled cyst, luteal tissue</option></select></div>
+<div><label>Uterus / cervix</label><select id="ut">
+<option value="nor">Normal size and tone</option>
+<option value="flac">Enlarged, thick, flaccid</option>
+<option value="pyo">Fluid-filled, distended, thick wall</option>
+<option value="preg">Pregnant (fremitus / membrane slip / fetus)</option>
+<option value="inf">Infantile / underdeveloped</option></select></div></div>
+<div style="margin-top:10px"><label>Remarks</label><textarea id="rem" rows="2"></textarea></div>
+<div class="row noprint"><button onclick="run()">Diagnose</button><button class="s" onclick="resetForm()">New animal</button></div></div>
+
+<div id="out"></div>
+
+<div class="card noprint"><h2>Camp register</h2>
+<div class="stats" id="stats"></div>
+<div class="tw" style="margin-top:10px"><table id="reg"></table></div>
+<div class="row"><button onclick="exportCSV()">CSV Download (all data)</button><button class="s" id="clr" onclick="clearReg()">Clear register</button></div>
+<p class="note" id="msg"></p></div>
+<p class="note">Data is saved on the phone and sent automatically to online database when online.</p>
+</div>
+<div id="p2" hidden>
+<div class="card"><h2>Filters</h2><div class="g"><div><label>District</label><select id="a1" onchange="A()"></select></div><div><label>Block</label><select id="a2" onchange="A()"></select></div>
+<div><label>Species</label><select id="a3" onchange="A()"><option value="">All</option><option value="Cow">Cow</option><option value="Buffalo">Buffalo</option></select></div></div></div>
+<div class="stats" id="ak" style="margin-bottom:12px"></div>
+<div class="g2"><div class="card"><h2>Diagnosis distribution</h2><div class="ch" style="height:280px"><canvas id="cDx"></canvas></div></div>
+<div class="card"><h2>Severity</h2><div class="ch"><canvas id="cSev"></canvas></div></div>
+<div class="card"><h2>Abnormal animals by block</h2><div class="ch"><canvas id="cBl"></canvas></div></div>
+<div class="card"><h2>Body condition score</h2><div class="ch"><canvas id="cBcs"></canvas></div></div></div>
+<div class="card"><h2>Summary by block</h2><div class="tw"><table id="at"></table></div></div>
+<div class="row"><button onclick="exportCSV()">CSV Download (all saved data)</button></div><p class="note" id="msg2"></p>
+</div>
+<div id="p3" hidden>
+<div class="card"><h2>Select animal</h2><div class="g"><div><label>Village</label><select id="k1" onchange="K(1)"></select></div><div><label>Farmer</label><select id="k2" onchange="K(2)"></select></div><div><label>Animal (tag)</label><select id="k3" onchange="K(3)"></select></div></div></div>
+<div id="kc"></div>
+<div class="card"><h2>All animals</h2><p class="note">Tap a row to open the animal.</p><div class="tw"><table id="ko"></table></div></div>
+<div class="row"><button class="s" onclick="exportEV()">Download activity CSV</button></div>
+</div>
+</main>
+<script src="key.js"></script>
+<script>
+var GAS_URL=location.origin+'/api';
+var $=function(i){return document.getElementById(i)};
+var REG=[],cur=null;
+try{REG=JSON.parse(localStorage.getItem('bfc_reg')||'[]')}catch(e){REG=[]}
+try{$('camp').value=localStorage.getItem('bfc_camp')||'';$('vet').value=localStorage.getItem('bfc_vet')||''}catch(e){}
+$('cdate').value=new Date().toISOString().slice(0,10);
+(function(){var s='';[1,1.5,2,2.5,3,3.5,4,4.5,5].forEach(function(v){s+='<option'+(v==2.5?' selected':'')+'>'+v+'</option>'});$('bcs').innerHTML=s})();
+var PG='PGF2α: cloprostenol 500 µg IM (or dinoprost 25 mg IM)';
+var GN='GnRH: buserelin 10–20 µg IM (or product-label dose)';
+function dx(a){
+ var r={sev:'ok',prog:'Good',steps:[],notes:[],fu:21};
+ if(a.ut=='preg'){r.name='Pregnant';r.steps=['No hormone or uterine treatment – avoid PGF2α (can cause abortion).','Record expected calving date (≈280 days cow, ≈310 days buffalo) from the service date.','Steaming-up feed from last 2 months; dry off 60 days before calving.','Re-confirm at 60–90 days if the service date is uncertain.'];r.fu=60;return r}
+ if(a.ut=='pyo'||(a.dis=='pus'&&a.ov=='cl'&&a.ut!='nor')){r.name='Pyometra (pus in uterus with persistent CL)';r.sev='bad';r.prog='Fair if treated early';
+  r.steps=[PG+'. Repeat once after 11–14 days if pus persists.','Give a 5–7 day course of a systemic antibiotic (e.g. oxytetracycline LA or ceftiofur) as per vet.','Keep tail and perineum clean; no AI until discharge clears and a normal heat is seen.','Re-examine rectally on day 14.'];r.fu=14;return r}
+ if(a.dis=='pus'||a.dis=='mp'||a.ut=='flac'){r.name=(a.pp&&a.pp<30)?'Metritis':'Endometritis';r.sev='warn';r.prog='Good with treatment';
+  r.steps=['Systemic antibiotic 3–5 days (oxytetracycline 10 mg/kg IM or ceftiofur as per vet).','Intrauterine antibiotic/antiseptic only with sterile technique; avoid forcing the cervix.','If CL present: '+PG+' to open cervix and clear the uterus.','Breed only after clear mucus is seen at estrus; reassess in 14–21 days.'];
+  if(a.rp)r.notes.push('Retained placenta or dystocia at last calving is the likely cause – train the owner on hygienic calving.');return r}
+ if(a.ov=='fc'){r.name='Follicular (cystic) ovarian disease';r.sev='warn';r.prog='Good';r.steps=[GN+' OR hCG 1500–3000 IU IM.','Give '+PG+' on day 9–10 after GnRH/hCG.','Observe heat 2–3 days later and inseminate at the right time.','Re-examine on day 21 if no heat.'];return r}
+ if(a.ov=='lc'){r.name='Luteal cyst';r.prog='Good';r.steps=[PG+'.','Observe heat in 2–4 days; AI at standing heat.','Re-examine in 21 days.'];return r}
+ if(a.ut=='inf'){r.name='Genital hypoplasia / infantile genitalia';r.sev='bad';r.prog='Poor – not treatable';r.steps=['Counsel owner: poor chance of conception.','Check for freemartin if twin born with a bull calf.','Recommend culling and replacing with a healthy heifer; no hormone therapy.'];r.fu=0;return r}
+ if(a.par==0&&a.age>=3&&a.heat=='ana'){r.name='Delayed puberty (heifer not cycling)';r.sev='warn';r.prog='Good if nutrition is corrected';r.steps=['Correct feed: green fodder, 1–1.5 kg concentrate, mineral mixture 30–50 g/day.','Deworm and treat external parasites.','Re-examine in 30 days; if the ovaries are still inactive, give '+GN+'.'];r.fu=30;return r}
+ if(a.pp!==''&&a.pp<45){r.name='Early postpartum – uterus still involuting';r.prog='Good';r.steps=['No treatment or AI now; normal involution takes up to 45 days.','Watch the discharge; treat only if foul or purulent.','Examine again at 45–60 days and breed on the first good heat.'];r.fu=Math.max(7,60-a.pp);return r}
+ if(a.ov=='ina'){r.name='Ovarian hypofunction (true anestrus)'+(a.bcs<=2.5?' – nutritional':'');r.sev='warn';r.prog=a.bcs<=2?'Guarded – needs feed correction first':'Fair to good';
+  r.steps=['Correct nutrition first: energy, protein, green fodder, mineral mixture 50 g/day for 90 days.','Deworm (albendazole or fenbendazole 7.5 mg/kg).','Inject vitamin A, D3, E plus phosphorus injection, then '+GN+' 7–10 days later.','If no heat in 14–21 days and BCS ≥3, use a progesterone/PRID plus PMSG protocol under vet supervision.','Re-examine on day 30.'];r.fu=30;if(a.sp=='Buffalo')r.notes.push('Buffalo: summer anestrus is common – give shade, wallowing and cool water.');return r}
+ if(a.ai>=3&&(a.ov=='cl'||a.ov=='fol')&&a.heat!='ana'){r.name='Repeat breeder';r.sev='warn';r.prog='Fair';
+  r.steps=['Rule out sub-clinical endometritis (cervical mucus, cytology or white side test).','Confirm heat detection: observe 3 times a day and inseminate 12 h after the first standing heat.','Use good semen (check thaw and AI technique); GnRH at AI helps ovulation.','Optional: hCG 1500 IU IM or progesterone support on day 5–6 after AI.','Correct minerals (Cu, Zn, Se) and deworm.','Animals with 6+ failures and a normal tract: consider culling.'];r.fu=21;return r}
+ if(a.ov=='cl'&&(a.heat=='ana'||a.heat=='sil')){r.name='Silent heat / sub-oestrus (CL present, not pregnant)';r.prog='Good';r.steps=[PG+'.','Observe for heat 48–96 h later; inseminate 12 h after standing heat.','If heat is still missed, do fixed-time AI at 72 h and 96 h.','Teach heat signs: mucus, restlessness, mounting, reduced milk.'];r.fu=21;if(a.sp=='Buffalo')r.notes.push('Buffalo heat is weak – use a teaser bull and night observation.');return r}
+ if(a.ov=='fol'&&a.heat=='ana'&&a.pp!==''&&a.pp>=90){r.name='Postpartum anestrus (ovary becoming active)';r.sev='warn';r.prog='Good';r.steps=[GN+' to trigger ovulation.','Give mineral mixture and green fodder; calf suckling control.','Observe heat in 10–14 days; do AI at standing heat.'];r.fu=21;return r}
+ if(a.ov=='fol'||a.ov=='cl'){r.name='Normal cycling – no pathology detected';r.prog='Good';r.steps=['No treatment needed.','Counsel on heat detection and AI timing (AM/PM rule).','Return if not pregnant after two AI services.'];r.fu=45;return r}
+ r.name='Inconclusive – re-examine';r.sev='warn';r.prog='Unknown';r.steps=['Repeat rectal exam after 10–14 days to see ovarian changes.','Start supportive feeding and deworming meanwhile.'];r.fu=14;return r}
+function get(){var g=function(i){return $(i).value},c=function(i){return $(i).checked};
+ return{owner:gv(6),village:gv(4),tag:g('tag'),sp:g('sp'),breed:g('breed'),age:parseFloat(g('age'))||0,par:parseInt(g('par'))||0,bcs:parseFloat(g('bcs')),pp:g('pp')===''?'':parseInt(g('pp')),ai:parseInt(g('ai'))||0,milk:g('milk'),heat:g('heat'),dis:g('dis'),ov:g('ov'),ut:g('ut'),abo:c('abo'),rp:c('rp'),nd:c('nd'),nm:c('nm'),nf:c('nf'),rem:g('rem')}}
+function li(a){return a.map(function(x){return'<li>'+x+'</li>'}).join('')}
+function run(){
+ try{localStorage.setItem('bfc_camp',$('camp').value);localStorage.setItem('bfc_vet',$('vet').value)}catch(e){}
+ var a=get(),r=dx(a),s=[],d=new Date($('cdate').value||Date.now());
+ if(r.fu){d.setDate(d.getDate()+r.fu)}
+ var fu=r.fu?d.toISOString().slice(0,10):'Not applicable';
+ cur={date:$('cdate').value,owner:a.owner,village:a.village,tag:a.tag,sp:a.sp,dx:r.name,sev:r.sev,fu:fu,a:a,r:r,s:s};
+ $('out').innerHTML='<div class="card res '+(r.sev=='ok'?'':r.sev)+'"><span class="tag '+(r.sev=='ok'?'':r.sev)+'">'+(r.sev=='bad'?'Serious':r.sev=='warn'?'Abnormal':'Normal')+'</span><h3>'+r.name+'</h3><div class="note">'+a.sp+' · '+a.breed+' · BCS '+a.bcs+'</div><div class="row noprint"><button onclick="save()">Save to register</button></div></div>';
+ $('out').scrollIntoView({behavior:'smooth'})}
+function strip(h){return h.replace(/<[^>]+>/g,'')}
+function copyText(t,ok){try{navigator.clipboard.writeText(t).then(function(){$('msg').textContent=ok},fb)}catch(e){fb()}
+ function fb(){var x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy');$('msg').textContent=ok}catch(e){$('msg').textContent='Copy blocked – select the text manually.'}document.body.removeChild(x)}}
+function save(){if(!cur)return;var a=cur.a,G=[];for(var i=0;i<7;i++)G.push(gv(i));
+ if(!G[1]||!G[2]||!G[4]||!G[6]){syt('Select or type district, block, village and farmer.',1);window.scrollTo(0,0);return}
+ addM(G);
+ REG.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:cur.date,camp:$('camp').value,vet:$('vet').value,state:G[0],district:G[1],block:G[2],gp:G[3],village:G[4],shg:G[5],owner:G[6],tag:a.tag,sp:a.sp,breed:a.breed,age:a.age,par:a.par,bcs:a.bcs,pp:a.pp,ai:a.ai,milk:a.milk,heat:a.heat,dis:a.dis,ov:a.ov,ut:a.ut,abo:a.abo?1:0,rp:a.rp?1:0,dx:cur.dx,sev:cur.sev,rem:a.rem});
+ store();draw();$('msg').textContent='Saved.';resetForm(true);setGeo(G);autoSync()}
+function store(){try{localStorage.setItem('bfc_reg',JSON.stringify(REG))}catch(e){$('msg').textContent='Storage unavailable – copy the CSV before closing.'}}
+function draw(){var c={};REG.forEach(function(x){c[x.dx]=(c[x.dx]||0)+1});
+ var h='<div class="stat"><b>'+REG.length+'</b><span>Animals screened</span></div>'+'<div class="stat"><b>'+REG.filter(function(x){return x.sev!='ok'}).length+'</b><span>Abnormal</span></div>'+'<div class="stat"><b>'+REG.filter(function(x){return x.dx=='Pregnant'}).length+'</b><span>Pregnant</span></div>';$('stats').innerHTML=h;
+ var t='<tr><th>#</th><th>Farmer</th><th>Village</th><th>Tag</th><th>Species</th><th>Diagnosis</th></tr>';
+ REG.forEach(function(x,i){t+='<tr><td>'+(i+1)+'</td><td>'+esc(x.owner)+'</td><td>'+esc(x.village)+'</td><td>'+esc(x.tag)+'</td><td>'+x.sp+'</td><td>'+x.dx+'</td></tr>'});
+ $('reg').innerHTML=REG.length?t:'<tr><td class="note">No animals saved yet.</td></tr>'}
+function esc(s){return String(s||'').replace(/[&<>]/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[m]})}
+function clearReg(){var b=$('clr');if(b.dataset.s){REG=[];store();draw();b.textContent='Clear register';delete b.dataset.s}else{b.dataset.s=1;b.textContent='Tap again to confirm';setTimeout(function(){b.textContent='Clear register';delete b.dataset.s},4000)}}
+function resetForm(keep){['tag','age','pp','milk','rem'].forEach(function(i){$(i).value=''});$('par').value=1;$('ai').value=0;['abo','rp','nd','nm','nf'].forEach(function(i){$(i).checked=false});['heat','dis','ov','ut'].forEach(function(i){$(i).selectedIndex=0});if(!keep){$('out').innerHTML=''}cur=keep?cur:null;window.scrollTo(0,0)}
+var LV=7,LB=['State','District','Block','Gram Panchayat (GP)','Village','Self Help Group (SHG)','Farmer'];
+var DIST=['Angul','Balangir','Balasore','Bargarh','Bhadrak','Boudh','Cuttack','Deogarh','Dhenkanal','Gajapati','Ganjam','Jagatsinghpur','Jajpur','Jharsuguda','Kalahandi','Kandhamal','Kendrapara','Keonjhar','Khordha','Koraput','Malkangiri','Mayurbhanj','Nabarangpur','Nayagarh','Nuapada','Puri','Rayagada','Sambalpur','Subarnapur','Sundargarh'];
+var MASTER=[];try{MASTER=JSON.parse(localStorage.getItem('bfc_master')||'[]')}catch(e){}
+if(!MASTER.length)DIST.forEach(function(d){MASTER.push(['Odisha',d,'','','','',''])});
+function sm(){try{localStorage.setItem('bfc_master',JSON.stringify(MASTER))}catch(e){}}
+function addM(G){if(!MASTER.some(function(r){return r.join('|')==G.join('|')})){MASTER.push(G);sm()}}
+function gv(i){var e=$('g'+i);return e.value=='__new'?$('n'+i).value.trim():e.value}
+function buildGeo(){var h='';for(var i=0;i<LV;i++)h+='<div><label>'+LB[i]+'</label><select id="g'+i+'" onchange="geo('+(i+1)+')"></select><input id="n'+i+'" hidden placeholder="Type new name" oninput="geo('+(i+1)+')" style="margin-top:4px"></div>';$('geo').innerHTML=h;setGeo(['Odisha'])}
+function geo(f){if(f>0)$('n'+(f-1)).hidden=$('g'+(f-1)).value!='__new';
+ for(var i=f;i<LV;i++){var v=[],k={};MASTER.forEach(function(r){for(var j=0;j<i;j++)if(r[j]!=gv(j))return;if(r[i]&&!k[r[i]]){k[r[i]]=1;v.push(r[i])}});v.sort();
+  $('g'+i).innerHTML='<option value="">–</option>'+v.map(function(x){return'<option>'+esc(x)+'</option>'}).join('')+'<option value="__new">➕ Add new</option>';$('n'+i).hidden=true;if(i>f)$('n'+i).value=''}}
+function setGeo(G){for(var i=0;i<LV;i++){geo(i);var e=$('g'+i);if(G[i]!==undefined&&[].some.call(e.options,function(o){return o.value==G[i]}))e.value=G[i]}geo(LV)}
+function impMaster(){var n=0;$('mp').value.split(/\r?\n/).forEach(function(l,ix){var c=l.split(/\t|,/).map(function(x){return x.trim()});if(c.length<2||(ix==0&&/state|State/i.test(c[0])))return;while(c.length<7)c.push('');c=c.slice(0,7);if(!MASTER.some(function(r){return r.join('|')==c.join('|')})){MASTER.push(c);n++}});sm();setGeo(['Odisha']);$('mm').textContent=n+' new rows added. Total '+MASTER.length}
+function pullMaster(){if(GAS_URL.indexOf('http')!=0){$('mm').textContent='Paste the GAS_URL in the code.';return}
+ fetch(GAS_URL+'?action=master').then(function(r){return r.json()}).then(function(j){var n=0;(j.rows||[]).forEach(function(c){c=c.map(String);while(c.length<7)c.push('');if(c[1]&&!MASTER.some(function(r){return r.join('|')==c.join('|')})){MASTER.push(c);n++}});sm();setGeo(['Odisha']);$('mm').textContent=n+' new rows loaded.'}).catch(function(){$('mm').textContent='Could not load.'})}
+function syt(t,bad){var e=$('sy');if(e){e.textContent=t;e.style.color=bad?'var(--bad)':'var(--mu)'}}
+var SYNCING=false;
+function autoSync(){var p=REG.filter(function(x){return!x.synced}),q=EV.filter(function(x){return!x.synced}),n=p.length+q.length;
+ if(GAS_URL.indexOf('http')!=0){syt('GAS_URL not set',1);return}
+ if(!n){syt('✔ All records synced');return}if(SYNCING)return;SYNCING=true;
+ fetch(GAS_URL,{method:'POST',body:JSON.stringify({reg:p,ev:q})}).then(function(r){return r.text()}).then(function(t){SYNCING=false;
+  if(t.trim()=='ok'){p.concat(q).forEach(function(x){x.synced=1});store();storeEV();draw();syt('✔ '+n+' record(s) sent to online database.');autoSync()}
+  else syt('Server reply: '+t.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,100),1)}).catch(function(){SYNCING=false;syt('Offline: '+n+' record(s) are safe on the phone and will be sent automatically later.'+' '+'',1)})}
+function resync(){REG.forEach(function(x){x.synced=0});EV.forEach(function(x){x.synced=0});store();storeEV();autoSync()}
+window.addEventListener('online',autoSync);setInterval(autoSync,45000);
+var HDR=['id','date','camp','vet','state','district','block','gp','village','shg','owner','tag','sp','breed','age','par','bcs','pp','ai','milk','heat','dis','ov','ut','abo','rp','dx','sev','rem'];
+function exportCSV(){var m=REG.length?'':'No data.';if(m){$('msg').textContent=m;$('msg2').textContent=m;return}
+ var t=HDR.join(',')+'\n';REG.forEach(function(x){t+=HDR.map(function(k){return'"'+String(x[k]==null?'':x[k]).replace(/"/g,'""')+'"'}).join(',')+'\n'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv;charset=utf-8'}));a.download='fertility_camp_'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();document.body.removeChild(a)}
+function tab(n){$('p1').hidden=n!=1;$('p2').hidden=n!=2;$('p3').hidden=n!=3;$('t1').className=n==1?'on':'';$('t2').className=n==2?'on':'';$('t3').className=n==3?'on':'';if(n==2){fillA();A()}if(n==3)K(0);window.scrollTo(0,0)}
+var CH={};
+function cnt(l,f){var o={};l.forEach(function(x){var k=f(x);if(k!=null&&k!=='')o[k]=(o[k]||0)+1});return o}
+function srt(o){return Object.keys(o).sort(function(a,b){return o[b]-o[a]})}
+function mk(id,t,lab,dat,col,hz){if(!window.Chart)return;if(CH[id])CH[id].destroy();var tc=getComputedStyle(document.body).color,dn=t=='doughnut';
+ CH[id]=new Chart($(id),{type:t,data:{labels:lab,datasets:[{data:dat,backgroundColor:col,borderColor:dn?'transparent':col}]},options:{indexAxis:hz?'y':'x',maintainAspectRatio:false,plugins:{legend:{display:dn,labels:{color:tc}}},scales:dn?{}:{x:{ticks:{color:tc},grid:{display:false}},y:{ticks:{color:tc,precision:0},beginAtZero:true}}}})}
+function fillA(){[['a1','district','All districts'],['a2','block','All blocks']].forEach(function(z){var c=$(z[0]).value,v=[];REG.forEach(function(x){if(x[z[1]]&&v.indexOf(x[z[1]])<0)v.push(x[z[1]])});v.sort();$(z[0]).innerHTML='<option value="">'+z[2]+'</option>'+v.map(function(x){return'<option>'+esc(x)+'</option>'}).join('');$(z[0]).value=c})}
+function A(){var d=$('a1').value,b=$('a2').value,sp=$('a3').value,L=REG.filter(function(x){return(!d||x.district==d)&&(!b||x.block==b)&&(!sp||x.sp==sp)}),n=L.length;
+ function pc(v){return n?Math.round(v*100/n)+'%':'–'}
+ var ab=L.filter(function(x){return x.sev!='ok'}),pg=L.filter(function(x){return x.dx=='Pregnant'}).length,rb=L.filter(function(x){return/Repeat/.test(x.dx)}).length,fm={};L.forEach(function(x){fm[x.owner+'|'+x.village]=1});
+ $('ak').innerHTML=[['Animals screened',n],['Abnormal',pc(ab.length)],['Pregnant',pc(pg)],['Repeat breeder',rb],['Farmer',Object.keys(fm).length],['Sync pending',REG.filter(function(x){return!x.synced}).length]].map(function(k){return'<div class="stat"><b>'+k[1]+'</b><span>'+k[0]+'</span></div>'}).join('');
+ var d1=cnt(L,function(x){return x.dx.split(' (')[0].slice(0,34)}),k1=srt(d1);mk('cDx','bar',k1,k1.map(function(k){return d1[k]}),'#2f6b3a',true);
+ var s1=cnt(L,function(x){return x.sev});mk('cSev','doughnut',['Normal','Abnormal','Serious'],[s1.ok||0,s1.warn||0,s1.bad||0],['#2f6b3a','#f0b45a','#b3261e']);
+ var b1=cnt(ab,function(x){return x.block}),k2=srt(b1).slice(0,8);mk('cBl','bar',k2,k2.map(function(k){return b1[k]}),'#a86a00');
+ var c1=cnt(L,function(x){return x.bcs==null?null:x.bcs<=2?'≤2':x.bcs>=4?'≥4':String(x.bcs)}),bl=['≤2','2.5','3','3.5','≥4'];mk('cBcs','bar',bl,bl.map(function(k){return c1[k]||0}),['#b3261e','#f0b45a','#2f6b3a','#6fbf7b','#a86a00']);
+ var T={};L.forEach(function(x){var k=(x.district||'')+'|'+(x.block||'');var o=T[k]=T[k]||{d:x.district,b:x.block,n:0,a:0,p:0,r:0};o.n++;if(x.sev!='ok')o.a++;if(x.dx=='Pregnant')o.p++;if(/Repeat/.test(x.dx))o.r++});
+ $('at').innerHTML='<tr><th>District</th><th>Block</th><th>Screened</th><th>Abnormal</th><th>Pregnant</th><th>Repeat breeder</th></tr>'+Object.keys(T).sort(function(x,y){return T[y].n-T[x].n}).map(function(k){var o=T[k];return'<tr><td>'+esc(o.d)+'</td><td>'+esc(o.b)+'</td><td>'+o.n+'</td><td>'+o.a+'</td><td>'+o.p+'</td><td>'+o.r+'</td></tr>'}).join('')}
+
+var EV=[];try{EV=JSON.parse(localStorage.getItem('bfc_ev')||'[]')}catch(e){}
+function storeEV(){try{localStorage.setItem('bfc_ev',JSON.stringify(EV))}catch(e){}}
+function td(){var x=new Date();return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2)}
+function ad(d,n){var x=new Date(d+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)}
+function by(a,b){return a.date<b.date?-1:a.date>b.date?1:0}
+function tg(x){return x.tag||'–'}
+function ak(x){return x.village+'|'+x.owner+'|'+tg(x)}
+var TV={Positive:'Positive (pregnant)',Negative:'Negative',Yes:'Yes',No:'No','Live male calf':'Live male calf','Live female calf':'Live female calf',Stillbirth:'Stillbirth'};
+function tv(v){return TV[v]||v||''}
+var TY=[['issue','Issue identified'],['treatment','Treatment / solution given'],['heat','Heat identified'],['ai','AI done'],['repeat','Repeat check'],['pd','Pregnancy diagnosis (PD)'],['calving','Calving']];
+var IC={screening:'🩺',issue:'⚠️',treatment:'💊',heat:'🔥',ai:'💉',repeat:'🔁',pd:'🔍',calving:'🐄'};
+function tn(t){for(var i=0;i<TY.length;i++)if(TY[i][0]==t)return TY[i][1];return'Screening'}
+function animals(){var o={},r=[];REG.forEach(function(x){var k=ak(x);if(!o[k]){o[k]=1;r.push({k:k,village:x.village,owner:x.owner,tag:x.tag,sp:x.sp,district:x.district,block:x.block})}});return r}
+function info(a){var ev=EV.filter(function(e){return ak(e)==a.k}),sc=REG.filter(function(x){return ak(x)==a.k}).sort(by),o={ev:ev,sc:sc,ls:sc[sc.length-1]};
+ TY.forEach(function(t){var r=ev.filter(function(e){return e.type==t[0]}).sort(by);o[t[0]]=r[r.length-1];o['n'+t[0]]=r.length});return o}
+function cell(i,t){var e=i[t];
+ if(t=='issue'){var s=i.ls&&i.ls.sev!='ok'?i.ls:null;if(e&&(!s||e.date>=s.date))return esc(e.d1);return s?esc(s.dx.split(' (')[0]):'–'}
+ if(!e)return'–';var x=e.date;if(t=='ai')x+=' ×'+i.nai;if(t=='repeat'||t=='pd'||t=='calving')x+=' '+tv(e.d1);if(t=='treatment')x+=' '+e.d1.slice(0,24);return esc(x)}
+function up(a,i){var U=[],ls=i.ls,tr=i.treatment,ht=i.heat,ai=i.ai,rp=i.repeat,pd=i.pd,cv=i.calving;function P(d,t){U.push({d:d,t:t})}
+ var cy=ai&&(!cv||cv.date<ai.date);
+ if(ls&&ls.sev!='ok'&&(!tr||tr.date<ls.date))P(ls.date,'Record treatment / solution given');
+ if(tr&&(!ls||ls.date<=tr.date)&&!(ht&&ht.date>=tr.date)&&!(ai&&ai.date>=tr.date))P(ad(tr.date,21),'Re-examination after treatment');
+ if(ht&&(!ai||ai.date<ht.date))P(ht.date,'AI due (12–18 h after heat starts)');
+ if(cy){if(!rp||rp.date<ai.date)P(ad(ai.date,21),'Repeat check (return-to-heat watch)');else if(rp.d1=='Yes')P(rp.date,'Returned to heat – AI again');
+  if(!pd||pd.date<ai.date)P(ad(ai.date,60),'Pregnancy diagnosis (PD) due');
+  else if(pd.d1=='Positive'){var c=ad(ai.date,a.sp=='Buffalo'?310:280);P(c,'Expected calving');P(ad(c,-60),'Dry-off / steaming-up starts')}
+  else P(ad(pd.date,7),'Re-screen non-pregnant animal')}
+ if(cv&&(!ai||ai.date<cv.date)){P(ad(cv.date,45),'Post-calving heat watch');P(ad(cv.date,60),'Rebreeding can start (AI)')}
+ if(!U.length)P(td(),'Record the next activity (heat / AI / PD)');
+ return U.sort(function(x,y){return x.d<y.d?-1:1})}
+function fl(id,A,key){var e=$(id),c=e.value,v=[];A.forEach(function(a){var x=key=='tag'?tg(a):a[key];if(x&&v.indexOf(x)<0)v.push(x)});v.sort();e.innerHTML='<option value="">–</option>'+v.map(function(x){return'<option>'+esc(x)+'</option>'}).join('');if(v.indexOf(c)>-1)e.value=c}
+function K(n){var A=animals();
+ if(n<1)fl('k1',A,'village');
+ if(n<2)fl('k2',A.filter(function(a){return!$('k1').value||a.village==$('k1').value}),'owner');
+ if(n<3)fl('k3',A.filter(function(a){return(!$('k1').value||a.village==$('k1').value)&&(!$('k2').value||a.owner==$('k2').value)}),'tag');
+ ko(A);kc()}
+function ko(A){var v=$('k1').value,f=$('k2').value,L=A.filter(function(a){return(!v||a.village==v)&&(!f||a.owner==f)});
+ $('ko').innerHTML='<tr><th>Village</th><th>Farmer</th><th>Animal (tag)</th>'+TY.map(function(t){return'<th>'+t[1]+'</th>'}).join('')+'</tr>'+L.map(function(a){var i=info(a);return'<tr data-k="'+esc(a.k).replace(/"/g,'&quot;')+'" onclick="pick(this.dataset.k)"><td>'+esc(a.village)+'</td><td>'+esc(a.owner)+'</td><td>'+esc(tg(a))+'</td>'+TY.map(function(t){return'<td>'+cell(i,t[0])+'</td>'}).join('')+'</tr>'}).join('')}
+function pick(k){var a=animals().filter(function(x){return x.k==k})[0];if(!a)return;$('k1').value=a.village;K(1);$('k2').value=a.owner;K(2);$('k3').value=tg(a);K(3);window.scrollTo(0,0)}
+function cur3(){var v=$('k1').value,f=$('k2').value,t=$('k3').value;return animals().filter(function(a){return a.village==v&&a.owner==f&&tg(a)==t})[0]}
+function kc(){var a=cur3();if(!a){$('kc').innerHTML='<p class="note">Select village, farmer and animal.</p>';return}
+ var i=info(a),U=up(a,i),T=td(),tl=i.sc.map(function(x){return{date:x.date,type:'screening',x:x.dx}}).concat(i.ev.map(function(e){return{date:e.date,type:e.type,x:tv(e.d1)+(e.d2?' · '+e.d2:'')}})).sort(by),h;
+ h='<div class="card"><h2>'+esc(a.owner)+' · '+esc(a.village)+' · '+esc(tg(a))+' ('+a.sp+')</h2><div class="stats">'+TY.map(function(t){return'<div class="stat"><b>'+((i[t[0]]||(t[0]=='issue'&&i.ls&&i.ls.sev!='ok'))?'✔':'–')+'</b><span>'+t[1]+'</span></div>'}).join('')+'</div></div>';
+ h+='<div class="card"><h2>Upcoming activities</h2><ul>'+U.map(function(u){var o=u.d<T;return'<li><b class="'+(o?'od':'')+'">'+u.d+'</b> – '+u.t+(o?' <span class="od">(Overdue)</span>':'')+'</li>'}).join('')+'</ul></div>';
+ h+='<div class="card"><h2>Add activity</h2><div class="g"><div><label>Activity type</label><select id="et" onchange="ef()">'+TY.map(function(t){return'<option value="'+t[0]+'">'+t[1]+'</option>'}).join('')+'</select></div><div><label>Date</label><input type="date" id="ed" value="'+T+'"></div><div id="ef1"></div><div id="ef2" hidden></div></div><div class="row"><button onclick="addEv()">Save activity</button></div><p class="note" id="km"></p></div>';
+ h+='<div class="card"><h2>Activity history</h2><ul class="tl">'+tl.map(function(x){return'<li>'+IC[x.type]+' <b>'+x.date+'</b> · '+tn(x.type)+(x.x?' – '+esc(x.x):'')+'</li>'}).join('')+'</ul></div>';
+ $('kc').innerHTML=h;ef()}
+function fd(id,l,o){return'<label>'+l+'</label>'+(o?'<select id="'+id+'">'+o.map(function(x){return'<option value="'+x[0]+'">'+x[1]+'</option>'}).join('')+'</select>':'<input id="'+id+'">')}
+function ef(){var t=$('et').value,a=$('ef1'),b=$('ef2'),Y=[['Yes','Yes'],['No','No']];b.hidden=t!='ai';
+ a.innerHTML=t=='issue'?fd('e1','Issue / problem found'):t=='treatment'?fd('e1','Treatment / solution given'):t=='heat'?fd('e1','Heat signs / notes'):t=='ai'?fd('e1','Semen / bull ID'):t=='repeat'?fd('e1','Returned to heat?',Y):t=='pd'?fd('e1','PD result',[['Positive','Positive (pregnant)'],['Negative','Negative']]):fd('e1','Calving outcome',[['Live male calf','Live male calf'],['Live female calf','Live female calf'],['Stillbirth','Stillbirth']]);
+ b.innerHTML=t=='ai'?fd('e2','AI technician'):''}
+function addEv(){var a=cur3();if(!a)return;var d=$('ed').value;if(!d){$('km').textContent='Enter the date.';return}
+ EV.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:d,type:$('et').value,district:a.district,block:a.block,village:a.village,owner:a.owner,tag:a.tag,d1:$('e1').value.trim(),d2:$('e2')?$('e2').value.trim():''});
+ storeEV();autoSync();K(3);$('km').textContent='Activity saved.'}
+var EH=['id','date','type','district','block','village','owner','tag','d1','d2'];
+function exportEV(){if(!EV.length)return;var t=EH.join(',')+'\n';EV.forEach(function(x){t+=EH.map(function(k){return'"'+String(x[k]==null?'':x[k]).replace(/"/g,'""')+'"'}).join(',')+'\n'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv;charset=utf-8'}));a.download='animal_activity_'+td()+'.csv';document.body.appendChild(a);a.click();document.body.removeChild(a)}
+
+draw();buildGeo();autoSync();
+</script>
+<p class="noprint" style="text-align:center;padding:12px"><a href="/">Camp entry</a> | <a href="/dashboard.html">Dashboard</a> | <a href="/reminders.html">Reminders</a></p>
+</body>
+</html>
